@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="M.S. Real Estate — exceptional homes, thoughtfully curated.">
     <title>M.S. Real Estate</title>
-    <link rel="icon" href="MSRealEstate.jpg" type="image/jpeg">
+    <link rel="icon" href="MSRealEstate.jpg" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,6 +14,10 @@
             --gold: #b08d4f;
             --gold-light: #d8bd83;
             --gold-dark: #846126;
+            --gold-metallic: linear-gradient(135deg, #846126 0%, #d8bd83 32%, #f1d798 52%, #a97832 72%, #d8bd83 100%);
+            --blue: #8fbfd0;
+            --blue-light: #c9e2ea;
+            --blue-deep: #4f8599;
             --ivory: #f7f3ea;
             --ivory-deep: #eee5d6;
             --ink: #1f1d19;
@@ -57,8 +61,8 @@
             padding: 42px clamp(32px, 6vw, 92px) 54px;
             color: var(--white);
             background:
-                linear-gradient(105deg, rgba(31, 29, 25, .94), rgba(31, 29, 25, .45)),
-                url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85") center/cover;
+                linear-gradient(105deg, rgba(31, 29, 25, .58), rgba(79, 133, 153, .18)),
+                url("background.png") center/cover;
         }
 
         .hero::after {
@@ -70,7 +74,7 @@
             pointer-events: none;
         }
 
-        .brand, .hero-copy, .hero-footer { position: relative; z-index: 1; }
+        .brand, .hero-motto { position: relative; z-index: 1; }
 
         .brand {
             display: inline-flex;
@@ -80,23 +84,46 @@
             color: var(--white);
             text-decoration: none;
             letter-spacing: .14em;
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 15px;
+            font-weight: 700;
         }
 
         .brand-logo {
             display: grid;
             place-items: center;
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            border: 1px solid var(--gold-light);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
             object-fit: cover;
         }
 
-        .hero-copy {
-            max-width: 670px;
-            padding: 100px 0 50px;
+        .hero-motto {
+            position: absolute;
+            top: 21%;
+            left: 50%;
+            width: 100%;
+            margin: 0;
+            transform: translateX(-50%);
+            color: var(--white);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            font-size: clamp(30px, 3.4vw, 54px);
+            font-weight: 700;
+            line-height: .92;
+            letter-spacing: -.025em;
+            text-align: center;
+            text-shadow: 0 3px 18px rgba(31, 29, 25, .72);
+        }
+
+        .hero-motto span {
+            display: block;
+            margin-top: 8px;
+            color: var(--blue-light);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            font-size: .28em;
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: .24em;
+            text-transform: uppercase;
         }
 
         .eyebrow {
@@ -111,7 +138,7 @@
         h1, h2 {
             margin: 0;
             font-family: "Cormorant Garamond", serif;
-            font-weight: 600;
+            font-weight: 700;
             line-height: .94;
         }
 
@@ -121,32 +148,23 @@
             letter-spacing: -.045em;
         }
 
-        .hero-copy > p:last-child {
-            max-width: 550px;
-            margin: 30px 0 0;
-            color: rgba(255, 253, 248, .76);
-            font-size: 15px;
-            line-height: 1.8;
-        }
-
-        .hero-footer {
-            display: flex;
-            gap: 30px;
-            color: rgba(255, 253, 248, .62);
-            font-size: 11px;
-            letter-spacing: .13em;
-            text-transform: uppercase;
-        }
-
         .auth-side {
             display: grid;
             place-items: center;
-            min-height: 100vh;
+            min-height: 60vh;
             padding: 48px clamp(28px, 6vw, 90px);
+            background:
+                linear-gradient(rgba(247, 243, 234, .30), rgba(247, 243, 234, .30)),
+                url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85") center/cover;
         }
 
         .auth-card {
             width: min(100%, 430px);
+            padding: 38px;
+            border: 1px solid rgba(176, 141, 79, .20);
+            border-radius: 18px;
+            background: rgba(255, 253, 248, .92);
+            box-shadow: var(--shadow);
         }
 
         .auth-card h2 {
@@ -190,8 +208,8 @@
         }
 
         input:focus {
-            border-color: var(--gold);
-            box-shadow: 0 0 0 3px rgba(176, 141, 79, .1);
+            border-color: var(--blue-deep);
+            box-shadow: 0 0 0 3px rgba(143, 191, 208, .18);
         }
 
         .primary {
@@ -200,7 +218,7 @@
             margin-top: 6px;
             border: 0;
             border-radius: 10px;
-            background: var(--ink);
+            background: var(--gold);
             color: var(--white);
             font-size: 12px;
             font-weight: 600;
@@ -210,7 +228,8 @@
         }
 
         .primary:hover {
-            background: var(--gold-dark);
+            background: var(--blue);
+            box-shadow: 0 0 0 3px rgba(143, 191, 208, .26);
             transform: translateY(-1px);
         }
 
@@ -218,6 +237,86 @@
             cursor: wait;
             opacity: .65;
             transform: none;
+        }
+
+        .google {
+            width: 100%;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px solid rgba(79, 133, 153, .34);
+            border-radius: 10px;
+            background: var(--white);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            transition: border-color .2s, background .2s;
+        }
+
+        .google:hover {
+            border-color: var(--blue-deep);
+            background: var(--blue-light);
+        }
+
+        .google-icon {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--blue-deep);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 22px 0;
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--border);
+        }
+
+        .auth-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: -2px 0 18px;
+            font-size: 12px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .remember input {
+            width: 15px;
+            height: 15px;
+            margin: 0;
+            accent-color: var(--gold-dark);
+        }
+
+        .forgot {
+            padding: 0;
+            border: 0;
+            background: none;
+            color: var(--blue-deep);
+            font-size: 12px;
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
         .status {
@@ -241,7 +340,7 @@
             padding: 0;
             border: 0;
             background: none;
-            color: var(--gold-dark);
+            color: var(--blue-deep);
             font-weight: 600;
             text-decoration: underline;
             text-underline-offset: 4px;
@@ -265,8 +364,6 @@
         }
 
         .topbar .brand { color: var(--ink); }
-        .topbar .brand-logo { border-color: var(--gold); }
-
         .signout {
             padding: 10px 18px;
             border: 1px solid var(--gold);
@@ -351,10 +448,10 @@
             .shell { grid-template-columns: 1fr; }
             .hero { min-height: 58vh; padding: 30px 28px 38px; }
             .hero::after { inset: 14px; }
-            .hero-copy { padding: 70px 0 28px; }
+            .hero-motto { top: 22%; font-size: clamp(27px, 8vw, 42px); }
             h1 { font-size: clamp(55px, 15vw, 84px); }
-            .hero-footer { display: none; }
             .auth-side { min-height: auto; padding: 70px 28px 90px; }
+            .auth-card { padding: 30px 24px; }
             .collection-grid { grid-template-columns: 1fr; }
         }
     </style>
@@ -366,23 +463,21 @@
                 <img class="brand-logo" src="MSRealEstate.jpg" alt="M.S. Real Estate logo">
                 <span>M.S. Real Estate</span>
             </a>
-            <div class="hero-copy">
-                <p class="eyebrow">Find Your Property, Build Your Future</p> <!--Gold coloured text above header change later-->
-                <h1>Where distinction lives.</h1>
-                <p>Discover an exclusive collection of remarkable residences, selected for their architecture, character and enduring value.</p>
-            </div>
-            <div class="hero-footer">
-                <span></span>
-                <span></span>
-                <span></span> <!--Add footer later on if suitable -->
-            </div>
+            <p class="hero-motto">
+                FIND YOUR PROPERTY
+                <span>BUILD YOUR FUTURE</span>
+            </p>
         </section>
 
         <section class="auth-side" aria-labelledby="auth-title">
             <div class="auth-card">
-                <p class="eyebrow" style="color:var(--gold-dark)">Member access</p>
-                <h2 id="auth-title">Welcome back.</h2>
-                <p id="auth-lede" class="auth-lede">Sign in to explore your private property collection and saved residences.</p>
+                <p class="eyebrow" style="color:var(--blue-deep)">M.S. Real Estate</p>
+                <h2 id="auth-title">SIGN IN</h2>
+                <button id="google-button" class="google" type="button">
+                    <span class="google-icon">G</span>
+                    Continue with Google
+                </button>
+                <div class="divider">or</div>
                 <form id="auth-form">
                     <label class="field">
                         <span>Email address</span>
@@ -392,12 +487,18 @@
                         <span>Password</span>
                         <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required>
                     </label>
+                    <div class="auth-options">
+                        <label class="remember">
+                            <input id="remember-me" type="checkbox" checked>
+                            <span>Remember me</span>
+                        </label>
+                        <button id="forgot-button" class="forgot" type="button">Forgot password?</button>
+                    </div>
                     <button id="submit-button" class="primary" type="submit">Sign in</button>
                 </form>
                 <p id="status" class="status" role="status" aria-live="polite"></p>
                 <p class="switch">
-                    <span id="switch-copy">New to M.S. Real Estate?</span>
-                    <button id="switch-button" type="button">Create an account</button>
+                    <button id="switch-button" type="button">CREATE ACCOUNT</button>
                 </p>
             </div>
         </section>
@@ -453,12 +554,13 @@
         const passwordInput = document.getElementById("password");
         const submitButton = document.getElementById("submit-button");
         const switchButton = document.getElementById("switch-button");
-        const switchCopy = document.getElementById("switch-copy");
         const authTitle = document.getElementById("auth-title");
-        const authLede = document.getElementById("auth-lede");
         const status = document.getElementById("status");
         const memberEmail = document.getElementById("member-email");
         const signoutButton = document.getElementById("signout-button");
+        const googleButton = document.getElementById("google-button");
+        const forgotButton = document.getElementById("forgot-button");
+        const rememberMe = document.getElementById("remember-me");
         let isSignUp = false;
 
         async function authRequest(path, body, accessToken) {
@@ -479,24 +581,28 @@
             return data;
         }
 
-        function saveSession(session) {
+        function saveSession(session, remember = true) {
             const storedSession = {
                 access_token: session.access_token,
                 refresh_token: session.refresh_token,
                 expires_at: Math.floor(Date.now() / 1000) + session.expires_in,
                 user: session.user
             };
-            localStorage.setItem(SESSION_KEY, JSON.stringify(storedSession));
+            const serialized = JSON.stringify(storedSession);
+            localStorage.removeItem(SESSION_KEY);
+            sessionStorage.removeItem(SESSION_KEY);
+            (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, serialized);
             return storedSession;
         }
 
         function getStoredSession() {
-            const raw = localStorage.getItem(SESSION_KEY);
+            const raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
             if (!raw) return null;
             try {
                 return JSON.parse(raw);
             } catch {
                 localStorage.removeItem(SESSION_KEY);
+                sessionStorage.removeItem(SESSION_KEY);
                 return null;
             }
         }
@@ -510,9 +616,10 @@
                         "token?grant_type=refresh_token",
                         { refresh_token: session.refresh_token }
                     );
-                    session = saveSession(refreshed);
+                    session = saveSession(refreshed, Boolean(localStorage.getItem(SESSION_KEY)));
                 } catch {
                     localStorage.removeItem(SESSION_KEY);
+                    sessionStorage.removeItem(SESSION_KEY);
                     return;
                 }
             }
@@ -544,15 +651,54 @@
                 : (isSignUp ? "Create account" : "Sign in");
         }
 
+        async function getUser(accessToken) {
+            const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${accessToken}`
+                }
+            });
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.msg || data.message || "Unable to load user.");
+            }
+            return data;
+        }
+
+        async function handleOAuthCallback() {
+            if (!window.location.hash.includes("access_token")) return;
+            const params = new URLSearchParams(window.location.hash.slice(1));
+            const error = params.get("error_description");
+            if (error) {
+                setStatus(error.replace(/\+/g, " "), true);
+                history.replaceState(null, "", window.location.pathname + window.location.search);
+                return;
+            }
+            try {
+                const accessToken = params.get("access_token");
+                const refreshToken = params.get("refresh_token");
+                const expiresIn = Number(params.get("expires_in") || 3600);
+                const user = await getUser(accessToken);
+                const remember = sessionStorage.getItem("ms_oauth_remember") !== "false";
+                const session = saveSession({
+                    access_token: accessToken,
+                    refresh_token: refreshToken,
+                    expires_in: expiresIn,
+                    user
+                }, remember);
+                sessionStorage.removeItem("ms_oauth_remember");
+                history.replaceState(null, "", window.location.pathname + window.location.search);
+                showMember(session);
+            } catch (callbackError) {
+                setStatus(callbackError.message || "Google sign-in failed.", true);
+            }
+        }
+
         switchButton.addEventListener("click", () => {
             isSignUp = !isSignUp;
-            authTitle.textContent = isSignUp ? "Join the collection." : "Welcome back.";
-            authLede.textContent = isSignUp
-                ? "Create an account to begin exploring the private M.S. Real Estate collection."
-                : "Sign in to explore your private property collection and saved residences.";
+            authTitle.textContent = isSignUp ? "CREATE ACCOUNT" : "SIGN IN";
             submitButton.textContent = isSignUp ? "Create account" : "Sign in";
-            switchCopy.textContent = isSignUp ? "Already have an account?" : "New to M.S. Real Estate?";
-            switchButton.textContent = isSignUp ? "Sign in" : "Create an account";
+            switchButton.textContent = isSignUp ? "SIGN IN" : "CREATE ACCOUNT";
             passwordInput.autocomplete = isSignUp ? "new-password" : "current-password";
             setStatus("");
         });
@@ -573,7 +719,7 @@
                         { email, password }
                     );
                     if (data.session) {
-                        saveSession(data.session);
+                        saveSession(data.session, rememberMe.checked);
                         showMember(data.session);
                     } else {
                         setStatus("Account created. Check your email to confirm your address.");
@@ -583,13 +729,37 @@
                         "token?grant_type=password",
                         { email, password }
                     );
-                    const session = saveSession(data);
+                    const session = saveSession(data, rememberMe.checked);
                     showMember(session);
                 }
             } catch (error) {
                 setStatus(error.message || "Unable to complete authentication.", true);
             } finally {
                 setLoading(false);
+            }
+        });
+
+        googleButton.addEventListener("click", () => {
+            sessionStorage.setItem("ms_oauth_remember", rememberMe.checked ? "true" : "false");
+            const redirect = encodeURIComponent(window.location.href.split("#")[0]);
+            window.location.assign(
+                `${SUPABASE_URL}/auth/v1/authorize?provider=google&redirect_to=${redirect}`
+            );
+        });
+
+        forgotButton.addEventListener("click", async () => {
+            const email = emailInput.value.trim();
+            if (!email) {
+                setStatus("Enter your email address first.", true);
+                emailInput.focus();
+                return;
+            }
+            try {
+                const redirect = encodeURIComponent(window.location.href.split("#")[0]);
+                await authRequest(`recover?redirect_to=${redirect}`, { email });
+                setStatus("Password reset email sent. Check your inbox.");
+            } catch (error) {
+                setStatus(error.message || "Unable to send reset email.", true);
             }
         });
 
@@ -600,13 +770,14 @@
                     await authRequest("logout", {}, session.access_token);
                 }
                 localStorage.removeItem(SESSION_KEY);
+                sessionStorage.removeItem(SESSION_KEY);
                 showGuest();
             } catch (error) {
                 setStatus(error.message || "Unable to sign out.", true);
             }
         });
 
-        restoreSession();
+        handleOAuthCallback().then(restoreSession);
     </script>
 </body>
 </html>
